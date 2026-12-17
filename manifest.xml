@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  323 Staffing Solutions - phone signature add-in.
+  Adds the company signature in Outlook for iOS and Android when a message or reply is started.
+  Does nothing when composing in Outlook on the web or desktop (those use the mailbox signature).
+-->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="MailApp">
+  <Id>77269bde-c209-4440-a854-0069a535b474</Id>
+  <Version>1.0.1.0</Version>
+  <ProviderName>323 Staffing Solutions</ProviderName>
+  <DefaultLocale>en-us</DefaultLocale>
+  <DisplayName DefaultValue="323 Phone Signature"/>
+  <Description DefaultValue="Adds the 323 Staffing Solutions email signature in the Outlook phone app."/>
+  <IconUrl DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-128.png"/>
+  <SupportUrl DefaultValue="https://323staffingsolutions.com"/>
+  <AppDomains>
+    <AppDomain>https://versionfastclaw.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="Mailbox"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/info.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>true</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Description resid="AppDesc"/>
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.5">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <Runtimes>
+            <Runtime resid="Runtime.Url"/>
+          </Runtimes>
+
+          <!-- Outlook on the web and desktop: an info button only, no automatic action. -->
+          <DesktopFormFactor>
+            <FunctionFile resid="Runtime.Url"/>
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="sig323DesktopGroup">
+                  <Label resid="GroupLabel"/>
+                  <Control xsi:type="Button" id="sig323DesktopInfo">
+                    <Label resid="InfoLabel"/>
+                    <Supertip>
+                      <Title resid="InfoLabel"/>
+                      <Description resid="InfoTip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon16"/>
+                      <bt:Image size="32" resid="Icon32"/>
+                      <bt:Image size="80" resid="Icon80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Info.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+
+          <!-- Outlook for iOS and Android: add the signature when a message or reply is started. -->
+          <MobileFormFactor>
+            <FunctionFile resid="Runtime.Url"/>
+            <ExtensionPoint xsi:type="MobileMessageReadCommandSurface">
+              <Group id="sig323MobileGroup">
+                <Label resid="GroupLabel"/>
+                <Control xsi:type="MobileButton" id="sig323MobileInfo">
+                  <Label resid="InfoLabel"/>
+                  <Icon xsi:type="bt:MobileIconList">
+                    <bt:Image size="25" scale="1" resid="Icon25"/>
+                    <bt:Image size="25" scale="2" resid="Icon50"/>
+                    <bt:Image size="25" scale="3" resid="Icon75"/>
+                    <bt:Image size="32" scale="1" resid="Icon32"/>
+                    <bt:Image size="32" scale="2" resid="Icon64"/>
+                    <bt:Image size="32" scale="3" resid="Icon96"/>
+                    <bt:Image size="48" scale="1" resid="Icon48"/>
+                    <bt:Image size="48" scale="2" resid="Icon96"/>
+                    <bt:Image size="48" scale="3" resid="Icon144"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Info.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </ExtensionPoint>
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageComposeHandler"/>
+              </LaunchEvents>
+              <SourceLocation resid="Runtime.Url"/>
+            </ExtensionPoint>
+          </MobileFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon16" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-16.png"/>
+          <bt:Image id="Icon25" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-25.png"/>
+          <bt:Image id="Icon32" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-32.png"/>
+          <bt:Image id="Icon48" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-48.png"/>
+          <bt:Image id="Icon50" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-50.png"/>
+          <bt:Image id="Icon64" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-64.png"/>
+          <bt:Image id="Icon75" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-75.png"/>
+          <bt:Image id="Icon80" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-80.png"/>
+          <bt:Image id="Icon96" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-96.png"/>
+          <bt:Image id="Icon144" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/icons/323-addin-icon-144.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Runtime.Url" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/runtime.html"/>
+          <bt:Url id="Info.Url" DefaultValue="https://versionfastclaw.github.io/323-outlook-signature/info.html"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="GroupLabel" DefaultValue="323 Signature"/>
+          <bt:String id="InfoLabel" DefaultValue="323 Signature"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="AppDesc" DefaultValue="Adds the 323 Staffing Solutions email signature in the Outlook phone app."/>
+          <bt:String id="InfoTip" DefaultValue="About the 323 Staffing Solutions phone signature."/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>
