@@ -6,6 +6,7 @@ on:
     paths:
       - icons.b64.txt
       - images.b64.txt
+      - images2.b64.txt
       - .github/workflows/decode-icons.yml
   workflow_dispatch:
 
@@ -21,7 +22,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import base64, os
-          for source, folder in (("icons.b64.txt", "icons"), ("images.b64.txt", "images")):
+          for source, folder in (("icons.b64.txt", "icons"), ("images.b64.txt", "images"), ("images2.b64.txt", "images")):
               if not os.path.exists(source):
                   continue
               os.makedirs(folder, exist_ok=True)
