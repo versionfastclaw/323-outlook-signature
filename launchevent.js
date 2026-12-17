@@ -16,7 +16,7 @@ var STAFF = {
   }
 };
 
-var IMAGE_BASE = "https://323staffingsolutions.com/wp-content/uploads";
+var IMAGE_BASE = "https://versionfastclaw.github.io/323-outlook-signature/images";
 
 var DESKTOP_PLATFORMS = ["PC", "Mac", "OfficeOnline", "Universal"];
 
