@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - icons.b64.txt
+      - images.b64.txt
       - .github/workflows/decode-icons.yml
   workflow_dispatch:
 
@@ -16,31 +17,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Turn icons.b64.txt into PNG files
+      - name: Turn the .b64.txt files into PNG files
         run: |
           python3 - <<'PY'
           import base64, os
-          os.makedirs("icons", exist_ok=True)
-          name, parts = None, []
-          def flush():
-              if name:
-                  data = base64.b64decode("".join(parts))
-                  assert data[:8] == b"\x89PNG\r\n\x1a\n", name + " is not a PNG"
-                  open(os.path.join("icons", name), "wb").write(data)
-                  print("wrote", name, len(data), "bytes")
-          for line in open("icons.b64.txt"):
-              line = line.strip()
-              if line.startswith("=== "):
-                  flush()
-                  name, parts = line[4:].strip(), []
-              elif line:
-                  parts.append(line)
-          flush()
+          for source, folder in (("icons.b64.txt", "icons"), ("images.b64.txt", "images")):
+              if not os.path.exists(source):
+                  continue
+              os.makedirs(folder, exist_ok=True)
+              name, parts = None, []
+              def flush():
+                  if name:
+                      data = base64.b64decode("".join(parts))
+                      assert data[:8] == b"\x89PNG\r\n\x1a\n", name + " is not a PNG"
+                      open(os.path.join(folder, name), "wb").write(data)
+                      print("wrote", folder + "/" + name, len(data), "bytes")
+              for line in open(source):
+                  line = line.strip()
+                  if line.startswith("=== "):
+                      flush()
+                      name, parts = line[4:].strip(), []
+                  elif line:
+                      parts.append(line)
+              flush()
           PY
       - name: Save the PNG files to the repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add icons
-          git diff --cached --quiet || git commit -m "Build icon PNGs from icons.b64.txt"
+          git add icons images
+          git diff --cached --quiet || git commit -m "Build PNGs from .b64.txt files"
           git push
