@@ -22,12 +22,185 @@ var STAFF = {
       "329 Washington Avenue, Owensboro, KY 42301"
     ]
   },
+  "scott.pulliam@323staffingsolutions.com": {
+    "name": "Scott Pulliam",
+    "title": "Corporate Recruiting Manager",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "wes.roberts@323staffingsolutions.com": {
+    "name": "Wes Roberts",
+    "title": "Corporate Business Development Manager",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "rachel.jozwick@323staffingsolutions.com": {
+    "name": "Rachel Jozwick",
+    "title": "Accounting Manager",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "antonio.montejo@323staffingsolutions.com": {
+    "name": "Antonio Montejo",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "emni.villanueva@323staffingsolutions.com": {
+    "name": "Emni Villanueva",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "kenny@323staffingsolutions.com": {
+    "name": "Kenny Buckman",
+    "title": "",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
   "tricia@323staffingsolutions.com": {
     "name": "Tricia Buckman",
     "title": "",
     "phone": "(270) 240-1010",
     "address": [
       "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "stefanie.mcivor@323staffingsolutions.com": {
+    "name": "Stefanie McIvor",
+    "title": "Business Development Associate",
+    "phone": "(270) 240-1010",
+    "address": [
+      "650 US 31 W-Byp, Bowling Green, KY 42101"
+    ]
+  },
+  "william.madison@323staffingsolutions.com": {
+    "name": "William Madison",
+    "title": "Branch Recruiting Supervisor",
+    "phone": "(270) 240-1010 ext 301",
+    "address": [
+      "1230 Woodland Dr, Suite 210",
+      "Elizabethtown, KY 42701"
+    ]
+  },
+  "alexis.terhune@323staffingsolutions.com": {
+    "name": "Alexis Terhune",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010 ext 303",
+    "address": [
+      "1230 Woodland Dr, Suite 210",
+      "Elizabethtown, KY 42701"
+    ]
+  },
+  "jovanka.romero@323staffingsolutions.com": {
+    "name": "Jovanka Romero",
+    "title": "Staffing Partner",
+    "phone": "(352) 404-4144",
+    "address": [
+      "Central Florida"
+    ]
+  },
+  "joyce.rivera@323staffingsolutions.com": {
+    "name": "Joyce Rivera",
+    "title": "Staffing Partner",
+    "phone": "(352) 404-4144",
+    "address": [
+      "Central Florida"
+    ]
+  },
+  "lance.board@323staffingsolutions.com": {
+    "name": "Lance Board",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "marco.garcia@323staffingsolutions.com": {
+    "name": "Marco Garcia",
+    "title": "Recruiter",
+    "phone": "(502) 795-3330",
+    "address": []
+  },
+  "don.williams@323staffingsolutions.com": {
+    "name": "Don Williams",
+    "title": "Recruiter",
+    "phone": "(812) 250-5512",
+    "address": []
+  },
+  "matt.leach@323staffingsolutions.com": {
+    "name": "Matthew Leach",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "candelaria.reyes@323staffingsolutions.com": {
+    "name": "Candelaria Reyes",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010",
+    "address": [
+      "650 US 31 W-Byp, Bowling Green, KY 42101"
+    ]
+  },
+  "courtney.mayer@323staffingsolutions.com": {
+    "name": "Courtney Mayer",
+    "title": "Administrative Assistant",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "leslie.ortiz@323staffingsolutions.com": {
+    "name": "Leslie Ortiz",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010",
+    "address": [
+      "650 US 31 W-Byp, Bowling Green, KY 42101"
+    ]
+  },
+  "reenee.fogle@323staffingsolutions.com": {
+    "name": "Reenee Fogle",
+    "title": "",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
+  },
+  "rhonda.lilly@323staffingsolutions.com": {
+    "name": "Rhonda Lilly",
+    "title": "Recruiter",
+    "phone": "(270) 240-1010",
+    "address": []
+  },
+  "claudia.avila@323staffingsolutions.com": {
+    "name": "Claudia Avila",
+    "title": "Recruiter",
+    "phone": "(352) 404-4144",
+    "address": [
+      "Central Florida"
+    ]
+  },
+  "melinda.lanham@323staffingsolutions.com": {
+    "name": "Melinda Lanham",
+    "title": "Administrative Assistant",
+    "phone": "(270) 240-1010",
+    "address": [
+      "1230 Woodland Dr, Suite 210",
+      "Elizabethtown, KY 42701"
     ]
   }
 };
