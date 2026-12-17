@@ -13,6 +13,14 @@ var STAFF = {
     "address": [
       "329 Washington Avenue, Owensboro, KY 42301"
     ]
+  },
+  "alex.lawless@323staffingsolutions.com": {
+    "name": "Alex Lawless",
+    "title": "Account Recruiting Lead",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
   }
 };
 
