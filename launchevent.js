@@ -21,6 +21,14 @@ var STAFF = {
     "address": [
       "329 Washington Avenue, Owensboro, KY 42301"
     ]
+  },
+  "tricia@323staffingsolutions.com": {
+    "name": "Tricia Buckman",
+    "title": "",
+    "phone": "(270) 240-1010",
+    "address": [
+      "329 Washington Avenue, Owensboro, KY 42301"
+    ]
   }
 };
 
